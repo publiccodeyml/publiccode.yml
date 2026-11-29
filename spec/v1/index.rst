@@ -419,31 +419,6 @@ same repository as ``publiccode.yml``.
    -  Tablet: 1024x768 @2x
    -  Mobile: 375x667 @2x
 
-.. index:: ! videos
-
-``description/[lang]/videos`` (*deprecated*)
-''''''''''''''''''''''''''''''''''''''''''''
-
-.. rst-class:: key-meta
-
-:ref:`array <array-type>` of :ref:`URLs <url-type>`
-
-.. code-block:: yaml
-   :caption: Example
-
-   description:
-     en:
-       videos:
-         - https://www.youtube.com/watch?v=xxxxxxxxxxx
-
-Videos showing how the software looks and works.
-
-Videos MUST be hosted on a video sharing website that supports the
-`oEmbed <https://oembed.com>`__ standard, such as YouTube or Vimeo.
-
-This key is deprecated. Link to videos from the documentation or
-the software's website.
-
 .. index:: ! awards
 
 ``description/[lang]/awards``
@@ -904,23 +879,6 @@ or laws.
    purpose content management system. Do not list every country to
    mean a worldwide audience.
 
-.. index:: ! unsupportedCountries
-
-``intendedAudience/unsupportedCountries`` (*deprecated*)
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
-.. rst-class:: key-meta
-
-:ref:`array <array-type>` of :ref:`country codes <country-code-type>`
-
-Countries explicitly excluded from the intended audience, for
-instance when the software conflicts with a law, process or
-technology of theirs.
-
-This key is deprecated. Use
-:ref:`intendedAudience/countries <intended-audience-countries>` to list
-the countries the software targets.
-
 .. index:: ! scope
 
 .. _intended-audience-scope:
@@ -942,23 +900,6 @@ Allowed values: see :ref:`scopes`
        - local-authorities
 
 The sectors the software serves, such as healthcare or education.
-
-.. index:: ! usedBy
-
-``usedBy`` (*deprecated*)
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. rst-class:: key-meta
-
-:ref:`array <array-type>` of :ref:`strings <string-type>`
-
-Names of prominent public administrations using the software, shown
-as testimonials.
-
-Parsers can supplement the list using other evidence of use, such
-as a fork owned by an administration.
-
-This key is deprecated.
 
 .. index:: ! fundedBy
 
@@ -1029,21 +970,6 @@ software.
    not list source code dependencies, such as the libraries the
    software uses. Declare open source runtime dependencies in a
    software bill of materials (SBOM) or package manager manifests.
-
-.. index:: ! open
-
-``dependsOn/open`` (*deprecated*)
-'''''''''''''''''''''''''''''''''
-
-.. rst-class:: key-meta
-
-:ref:`array <array-type>` of :ref:`Dependencies <dependency-type>`
-
-Runtime dependencies distributed under an open-source license.
-
-This key is deprecated. Declare these dependencies in an SBOM or
-package manager manifests. Put installation requirements in the
-documentation and deployment scripts.
 
 .. index:: ! proprietary
 

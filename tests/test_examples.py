@@ -49,7 +49,7 @@ class ExampleTests(unittest.TestCase):
             (("maintenance", "contractors"), "website"),
             (("fundedBy",), "uri"),
             (("supports",), "id"),
-            (("dependsOn", "open"), "versionMax"),
+            (("dependsOn", "proprietary"), "versionMax"),
             (("dependsOn", "proprietary"), "optional"),
             (("dependsOn", "hardware"), "version"),
         )

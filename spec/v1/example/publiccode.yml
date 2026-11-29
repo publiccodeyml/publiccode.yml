@@ -31,8 +31,6 @@ description:
     screenshots:
       - img/screenshots/inbox.png
       - img/screenshots/compose.png
-    videos:
-      - https://www.youtube.com/watch?v=xxxxxxxxxxx
     awards:
       - Public Sector Software Award 2025
   en-GB:
@@ -83,14 +81,8 @@ supports:
 intendedAudience:
   countries:
     - GB
-  unsupportedCountries:
-    - US
   scope:
     - local-authorities
-
-usedBy:
-  - Example City Council
-  - Example County Council
 
 fundedBy:
   - name: Example City Council
@@ -102,13 +94,6 @@ isBasedOn:
   - https://example.com/openfax.git
 
 dependsOn:
-  open:
-    - name: PostgreSQL
-      version: "16"
-    - name: Ghostscript
-      versionMin: "10.0"
-      versionMax: "10.5"
-      optional: true
   proprietary:
     - name: Oracle Database
       versionMin: "19"
