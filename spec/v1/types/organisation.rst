@@ -17,3 +17,11 @@ Properties:
    organisation or person funding the software.
 -  ``uri``, :ref:`URI <uri-type>`: The URI identifying the organisation
    or person named in ``name``.
+
+.. code-block:: yaml
+   :caption: Example
+
+   fundedBy:
+     - name: Example City Council
+       uri: https://example.com/organisations/example-city-council
+     - name: Example Foundation

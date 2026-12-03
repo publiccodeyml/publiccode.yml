@@ -15,3 +15,12 @@ development. An organisation is a mapping with the following keys:
 This type is the item of ``fundedBy``. The organisation publishing the
 software goes in the separate ``organisation`` section, which has its
 own keys.
+
+Example:
+
+.. code:: yaml
+
+   fundedBy:
+     - name: Example City Council
+       uri: https://example.com/organisations/example-city-council
+     - name: Example Foundation
