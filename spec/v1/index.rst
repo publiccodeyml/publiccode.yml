@@ -10,7 +10,7 @@ National software catalogs collect these files to build searchable
 listings. A shared format lets catalogs exchange information across
 countries. The `core tools
 <https://github.com/publiccodeyml/publiccode.yml#core-tools>`__
-include an editor and a parser for the format.
+include a parser and validator for the format.
 
 A minimal ``publiccode.yml``:
 
