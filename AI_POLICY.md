@@ -13,6 +13,7 @@ every line of it.
 
 - You understand every line you submit and can explain it in your own
   words, without an AI tool.
+- You fill in the form or the pull request template and check its boxes.
 - You answer review comments yourself. Do not paste a review comment
   into an AI tool and post its answer.
 
