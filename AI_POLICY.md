@@ -1,6 +1,9 @@
 # AI tools policy
 
-This policy covers issues, discussions and pull requests.
+Maintainer time is limited. Reviewing AI output that its author has not
+checked takes time away from other contributions. This policy sets out
+what authors must check themselves before asking maintainers to review
+their work. It covers issues, discussions and pull requests.
 
 You can use AI tools, for example to translate your text or to check
 your spelling. You are the author of what you submit. You answer for
