@@ -1,15 +1,15 @@
-# Contributing to this Standard
+# Contributing to this Spec
 
 Thank you for your interest in contributing! 🙇
 
-We, the maintainers and contributors of this project, understand that a Standard
+We, the maintainers and contributors of this project, understand that a Spec
 like this can only be set in collaboration with as many public technologists,
 policymakers and interested folks as possible. Thus, we appreciate your input, enjoy
 feedback and welcome improvements to this project and are very open to collaboration.
 
 We love issues and pull requests from everyone.
 
-## I want to help develop the standard
+## I want to help develop the Spec
 
 Please help development by reporting problems, suggesting changes and asking questions.
 You don't need to change any of our code or documentation to be a contributor!
