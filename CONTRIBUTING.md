@@ -46,6 +46,10 @@ This project is [CC-0 licensed](LICENSE), which essentially means that the proje
 with your contributions, is in the Public Domain in whatever jurisdiction possible, and
 everyone can do whatever they want with it.
 
+You can use AI tools, but you answer for every line you submit. Read
+the [AI tools policy](AI_POLICY.md) before you open an issue, a
+discussion or a pull request.
+
 ### 1. Make your changes
 
 This project uses the [**GitHub flow branching model**](https://docs.github.com/en/get-started/using-github/github-flow).
