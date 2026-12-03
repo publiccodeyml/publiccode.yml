@@ -1,0 +1,25 @@
+name: Bug report or enhancement
+description: Report a bug or an enhancement to this repository, for example the documentation site (not to the Spec)
+labels: [enhancement, waiting-for-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        To propose a change to the Spec, open a
+        [discussion](https://github.com/publiccodeyml/publiccode.yml/discussions/new?category=general)
+        instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is wrong or missing and where. Include a link or the steps to see it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: AI tools policy
+      description: Read the [AI tools policy](https://github.com/publiccodeyml/publiccode.yml/blob/main/AI_POLICY.md).
+      options:
+        - label: I understand every line I submit and can explain it without an AI tool
+          required: true
