@@ -22,11 +22,9 @@ The best ways to do so are:
 
 ## I want to propose a change to the Spec
 
-Breaking changes are allowed when introducing a new major version of the
-Spec, including version 1. Changes within a stable major version must keep
-every valid `publiccode.yml` file valid, so its maintainers do not have to
-change it. At most a key or a value gets deprecated and the tools show a
-deprecation message.
+Keep in mind that changes to the Spec will need to be maintained
+indefinitely. Each proposal must be carefully evaluated for its long term
+impact on users and tools.
 
 Propose the change in the
 [Proposals](https://github.com/publiccodeyml/publiccode.yml/discussions/categories/proposals)
