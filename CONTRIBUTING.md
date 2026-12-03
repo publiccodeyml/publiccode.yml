@@ -20,6 +20,23 @@ The best ways to do so are:
 * [Participate in discussions](https://github.com/publiccodeyml/publiccode.yml/discussions)
 * Once you know your contribution is ready, [open a pull request](https://github.com/publiccodeyml/publiccode.yml/pulls)
 
+## I want to propose a change to the Spec
+
+A change to a stable version of the Spec cannot be breaking. Every valid
+`publiccode.yml` file stays valid and its maintainers do not have to
+change it. At most a key or a value gets deprecated and the tools show
+a deprecation message.
+
+Propose the change in the
+[Proposals](https://github.com/publiccodeyml/publiccode.yml/discussions/categories/proposals)
+category and fill in its form: what gets deprecated, if anything, and
+which [core tools](README.md#core-tools) have to implement the change.
+
+A pull request that changes the Spec is merged only after its pull
+requests in the affected core tools are approved,
+[libpubliccode](https://github.com/publiccodeyml/libpubliccode) and the
+JSON Schema at least. Opening them is part of the proposal.
+
 ## I am a Free Software developer
 
 Help us bring new Free Software into governments!

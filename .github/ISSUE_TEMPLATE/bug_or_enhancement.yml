@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         To propose a change to the Spec, open a
-        [discussion](https://github.com/publiccodeyml/publiccode.yml/discussions/new?category=general)
+        [proposal](https://github.com/publiccodeyml/publiccode.yml/discussions/new?category=proposals)
         instead.
   - type: textarea
     id: description
