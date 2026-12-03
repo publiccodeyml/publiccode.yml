@@ -1,0 +1,58 @@
+labels: [waiting-for-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A change to a stable version of the Spec cannot be breaking.
+        Every valid publiccode.yml file stays valid. At most a key or a
+        value gets deprecated and the tools show a deprecation message.
+
+        The pull request of a change is merged only after the pull
+        requests in the affected core tools are approved. Read
+        [how to propose a change](https://github.com/publiccodeyml/publiccode.yml/blob/main/CONTRIBUTING.md#i-want-to-propose-a-change-to-the-spec)
+        and the
+        [AI tools policy](https://github.com/publiccodeyml/publiccode.yml/blob/main/AI_POLICY.md)
+        before you submit.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The problem and the keys or values you want to add, change or deprecate.
+    validations:
+      required: true
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: Compatibility impact
+      options:
+        - No compatibility impact
+        - Deprecation
+    validations:
+      required: true
+  - type: textarea
+    id: deprecations
+    attributes:
+      label: Deprecations
+      description: The keys or values that get deprecated and what replaces them. Leave it empty if there are none.
+  - type: checkboxes
+    id: core-tools
+    attributes:
+      label: Affected core tools
+      description: See the [core tools](https://github.com/publiccodeyml/publiccode.yml#core-tools).
+      options:
+        - label: libpubliccode
+        - label: JSON Schema
+        - label: publiccode-crawler
+        - label: open-catalog-api
+        - label: publiccode-issueopener
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Commitments
+      options:
+        - label: I checked that every valid publiccode.yml file stays valid
+          required: true
+        - label: I will open the pull requests in the affected core tools
+          required: true
+        - label: I understand every line I submit and can explain it without an AI tool
+          required: true
