@@ -3,9 +3,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        A change to a stable version of the Spec cannot be breaking.
-        Every valid publiccode.yml file stays valid. At most a key or a
-        value gets deprecated and the tools show a deprecation message.
+        Breaking changes are allowed when introducing a new major version
+        of the Spec, including version 1. Changes within a stable major
+        version must keep every valid publiccode.yml file valid. At most a
+        key or a value gets deprecated and the tools show a deprecation
+        message.
 
         The pull request of a change is merged only after the pull
         requests in the affected core tools are approved. Read
@@ -27,6 +29,7 @@ body:
       options:
         - No compatibility impact
         - Deprecation
+        - Breaking change for a new major version (including version 1)
     validations:
       required: true
   - type: textarea
@@ -50,7 +53,7 @@ body:
     attributes:
       label: Commitments
       options:
-        - label: I checked that every valid publiccode.yml file stays valid
+        - label: I checked that every valid publiccode.yml file stays valid, or my proposal introduces a new major version (including version 1)
           required: true
         - label: I will open the pull requests in the affected core tools
           required: true
