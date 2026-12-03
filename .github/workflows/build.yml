@@ -1,4 +1,4 @@
-name: Build Standard
+name: Build Spec
 
 on:
   pull_request:

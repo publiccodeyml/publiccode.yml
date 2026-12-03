@@ -1,6 +1,6 @@
 <!-- markdownlint-disable no-inline-html -->
 
-<h1 align="center">The publiccode.yml Standard</h1>
+<h1 align="center">The publiccode.yml Spec</h1>
 
 <div align="center">
   <i>
@@ -42,7 +42,7 @@ the project evolves**.
 
 ## Example
 
-The example below follows the draft of version 1.0 of the Standard.
+The example below follows the draft of version 1.0 of the Spec.
 Validators accept it once a
 [libpubliccode](https://github.com/publiccodeyml/libpubliccode) release
 supports version 1.0. Until then, write `publiccodeYmlVersion: "0"` and
@@ -118,7 +118,7 @@ a pull request. Questions and proposals are welcome in
 Translations of the documentation live in
 [publiccodeyml/translations](https://github.com/publiccodeyml/translations).
 
-The [Standard's website](https://publiccodeyml.github.io) is built using the
+The [Spec's website](https://publiccodeyml.github.io) is built using the
 Python Sphinx package and
 [deployed](https://github.com/publiccodeyml/publiccodeyml.github.io/blob/main/.github/workflows/publish.yml)
 on GitHub Pages from the
@@ -131,7 +131,7 @@ repository.
 
 ### Local development process
 
-Each major version of the Standard has its own directory, `spec/v0` and
+Each major version of the Spec has its own directory, `spec/v0` and
 `spec/v1`. `sphinx-build` compiles one of them to static HTML files. Run
 this command to generate the version 1 website:
 
@@ -154,7 +154,7 @@ uv run sphinx-autobuild spec/v1 build -c . --watch conf.py --watch _static --wat
 
 #### All the versions
 
-The published website puts every major version of the Standard side by
+The published website puts every major version of the Spec side by
 side, one directory per major version (`/v0/`, `/v1/`, ...) with a
 version switcher on each page. A major version with a release is built
 from its newest release tag (`v0.8.0`, ...). A major version with no
@@ -176,7 +176,7 @@ uv run sphinx-polyversion poly.py build/html -l
 
 ## Tooling
 
-Tools and libraries that implement and support the publiccode.yml Standard.
+Tools and libraries that implement and support the publiccode.yml Spec.
 
 ### Core tools
 

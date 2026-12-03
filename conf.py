@@ -6,7 +6,7 @@ from sphinx.transforms import SphinxTransform
 
 # No version in the name: under sphinx-polyversion the switcher shows it,
 # and a hardcoded one goes stale on the branches that change version.
-project = "publiccode.yml Standard"
+project = "publiccode.yml Spec"
 
 # Under sphinx-polyversion (poly.py) POLYVERSION_DATA carries the version
 # being built and the list of all of them; load() copies it into
