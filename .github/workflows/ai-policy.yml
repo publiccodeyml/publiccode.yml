@@ -1,0 +1,32 @@
+name: AI tools policy
+
+on:
+  issues:
+    types: [labeled]
+  # Labeling a pull request triggers no event whose token can close one
+  # from a fork without pull_request_target, so an hourly run picks them up.
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  close:
+    if: github.event_name == 'schedule' || github.event.label.name == 'slop'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      COMMENT: Closed under the [AI tools policy](https://github.com/publiccodeyml/publiccode.yml/blob/main/AI_POLICY.md).
+    steps:
+      - run: |
+          for n in $(gh issue list --label slop --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --reason "not planned" --comment "$COMMENT"
+            gh issue lock "$n"
+          done
+          for n in $(gh pr list --label slop --state open --json number --jq '.[].number'); do
+            gh pr close "$n" --comment "$COMMENT"
+            gh pr lock "$n"
+          done

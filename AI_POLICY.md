@@ -27,3 +27,9 @@ We do not run AI detectors and writing style is not evidence. Detectors
 misfire on people who write in a second language, as most of this
 community does. A maintainer acts on what the content shows, for
 example code or claims the author cannot explain.
+
+## Automation
+
+When a maintainer adds the `slop` label to an issue or a pull request,
+a workflow links this policy, then closes and locks it. Issues are
+closed right away, pull requests within the hour.
