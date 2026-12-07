@@ -21,7 +21,7 @@ jobs:
           fetch-tags: true
       - name: Test documentation version selector
         run: node --test tests/version-switcher.test.cjs
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
