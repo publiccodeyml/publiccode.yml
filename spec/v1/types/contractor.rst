@@ -1,3 +1,5 @@
+.. index:: ! until
+
 .. _contractor-type:
 
 Contractor
