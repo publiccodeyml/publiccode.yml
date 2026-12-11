@@ -5,7 +5,7 @@
   {% for toc in toctree_data %}
     <div class="sidebar-group">
       <p class="caption">
-        <span class="caption-text"><a href="{{ toc.href }}">{{toc.title}}</a></span>
+        <span class="caption-text"><a href="{{ toc.href }}"{% if toc.href.startswith("#") %} aria-current="page"{% endif %}>{{toc.title}}</a></span>
       </p>
       <ul class="{% if toc.current %}current{% endif %}">
         {% for entry in toc.entries %}
@@ -13,7 +13,7 @@
             {% if entry.ext_resource %}
               <a href="{{ pathto(entry.name, 1) }}" class="reference">{{entry.title}} <outboundlink></outboundlink></a>
             {% else %}
-              <a href="{{ pathto(entry.name) }}" class="reference internal {% if entry.current %}current{% endif %}">{{entry.title}}{% if entry.has_children %}&nbsp;<span class="arrow {% if entry.current %}down{% else %}right{% endif %}"></span>{% endif %}</a>
+              <a href="{{ pathto(entry.name) }}" class="reference internal {% if entry.current %}current{% endif %}"{% if entry.current %} aria-current="page"{% endif %}>{{entry.title}}{% if entry.has_children %}&nbsp;<span class="arrow {% if entry.current %}down{% else %}right{% endif %}"></span>{% endif %}</a>
             {% endif %}
 
             {% if entry.children %}
