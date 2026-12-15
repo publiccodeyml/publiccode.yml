@@ -1,6 +1,7 @@
 {#- Copy of the theme's util/sidetoc.html plus the expand arrow:
     entries with sub-entries get one, pointing down when expanded.
-    `has_children` comes from the html-page-context hook in conf.py. -#}
+    `has_children` and `parent`, set on the entry holding the open page,
+    come from the html-page-context hooks in conf.py. -#}
 <div class="sidebar-links" role="navigation" aria-label="main navigation">
   {% for toc in toctree_data %}
     <div class="sidebar-group">
@@ -13,13 +14,13 @@
             {% if entry.ext_resource %}
               <a href="{{ pathto(entry.name, 1) }}" class="reference">{{entry.title}} <outboundlink></outboundlink></a>
             {% else %}
-              <a href="{{ pathto(entry.name) }}" class="reference internal {% if entry.current %}current{% endif %}"{% if entry.current %} aria-current="page"{% endif %}>{{entry.title}}{% if entry.has_children %}&nbsp;<span class="arrow {% if entry.current %}down{% else %}right{% endif %}"></span>{% endif %}</a>
+              <a href="{{ pathto(entry.name) }}" class="reference internal {% if entry.current %}current{% endif %}"{% if entry.current %} aria-current="{{ 'true' if entry.parent else 'page' }}"{% endif %}>{{entry.title}}{% if entry.has_children %}&nbsp;<span class="arrow {% if entry.current %}down{% else %}right{% endif %}"></span>{% endif %}</a>
             {% endif %}
 
             {% if entry.children %}
               <ul>
                 {% for entry2 in entry.children %}
-                  <li class="toctree-l2"><a href="{{entry2.href}}" class="reference internal">{{entry2.title}}</a></li>
+                  <li class="toctree-l2"><a href="{{entry2.href}}" class="reference internal{% if entry2.current or entry2.parent %} current{% endif %}"{% if entry2.current %} aria-current="page"{% elif entry2.parent %} aria-current="true"{% endif %}>{{entry2.title}}</a></li>
                 {% endfor %}
               </ul>
             {% endif %}
