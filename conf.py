@@ -58,6 +58,37 @@ def _flag_expandable_toc_entries(app, pagename, templatename, context, doctree):
                 sections = []
                 entry["children"] = []
             entry["has_children"] = bool(sections)
+            _expand_parent_of_page(app, pagename, context, toc, entry)
+
+
+# The theme marks an entry only on its own page, so a page reached
+# through a hidden toctree, such as a type page under Types, finds the
+# sidebar collapsed with nothing marked. Expand the entry holding the
+# page and list its pages instead, the open one marked as current.
+def _expand_parent_of_page(app, pagename, context, toc, entry):
+    includes = app.env.toctree_includes
+    if entry["current"] or not _includes_page(includes, entry["name"], pagename):
+        return
+    toc["current"] = entry["current"] = entry["parent"] = True
+    entry["children"] = [
+        {
+            "title": app.env.titles[name].astext(),
+            "href": context["pathto"](name),
+            "current": name == pagename,
+            "parent": _includes_page(includes, name, pagename),
+        }
+        for name in includes[entry["name"]]
+    ]
+    entry["has_children"] = True
+
+
+def _includes_page(includes, docname, pagename, seen=()):
+    seen = (*seen, docname)
+    return any(
+        name == pagename
+        or (name not in seen and _includes_page(includes, name, pagename, seen))
+        for name in includes.get(docname, [])
+    )
 
 
 # One type chip on a key's type line, for the keys accepting several
