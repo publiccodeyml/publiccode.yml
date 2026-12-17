@@ -2,6 +2,7 @@ import re
 
 from docutils import nodes
 from docutils.parsers.rst import roles
+from sphinx import addnodes
 from sphinx.transforms import SphinxTransform
 
 # No version in the name: under sphinx-polyversion the switcher shows it,
@@ -144,9 +145,25 @@ def _link_labels_to_sections(app, doctree):
         std.anonlabels[name] = labeldoc, node["ids"][0]
 
 
+# A main index entry gives the site search its anchored top result for
+# a key, but its anchor is an empty span above the heading, so the
+# search found no text to show under the result. Point the entries of
+# sections at the section, which holds the heading and its text.
+def _link_index_entries_to_sections(app, doctree):
+    for index in doctree.findall(addnodes.index):
+        entries = []
+        for entry_type, value, target_id, main, key in index["entries"]:
+            node = doctree.ids.get(target_id)
+            if isinstance(node, nodes.section):
+                target_id = node["ids"][0]
+            entries.append((entry_type, value, target_id, main, key))
+        index["entries"] = entries
+
+
 def setup(app):
     # priority > 500: after the theme handler that builds toctree_data
     app.connect("html-page-context", _flag_expandable_toc_entries, priority=501)
     app.add_transform(_AnchorWithoutStatusMarker)
     app.connect("doctree-read", _link_labels_to_sections)
+    app.connect("doctree-read", _link_index_entries_to_sections)
     app.add_role("meta-type", _meta_type_role)
