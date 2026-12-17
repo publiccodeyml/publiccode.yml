@@ -22,12 +22,12 @@ KEY_HEADING = re.compile(r"^(?:(?:Key|Section) )?(\S+)(?: \(required\)| \(deprec
 
 
 class KeyHeadings(HTMLParser):
-    """Collect the key headings and the index anchors right above them."""
+    """Collect the key headings and the ids of their sections."""
 
     def __init__(self, html):
         super().__init__()
         self.headings = []
-        self.anchors = []
+        self.section = None
         self.heading = None
         self.code = False
         self.feed(html)
@@ -35,10 +35,11 @@ class KeyHeadings(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag in ("h3", "h4", "h5"):
-            self.heading = {"text": "", "code": "", "anchors": self.anchors}
-            self.anchors = []
-        elif tag == "span" and (attrs.get("id") or "").startswith("index-"):
-            self.anchors.append(attrs["id"])
+            # The search shows the text of the element its result
+            # anchors, so the entry must anchor the whole section.
+            self.heading = {"text": "", "code": "", "anchors": [self.section]}
+        elif tag == "section":
+            self.section = attrs.get("id")
         elif tag == "a" and self.heading is not None:
             # The permalink sign is not part of the heading text.
             self.code = None
