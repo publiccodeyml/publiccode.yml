@@ -889,11 +889,14 @@ organisations, other collective names, or physical persons.
 
 One or more contacts maintaining this software.
 
-This key describes the technical people currently responsible for
-maintaining the software. All contacts need to be a physical person, not
-a company or an organisation. If somebody is acting as a representative
-of an institution, it must be listed within the ``affiliation`` of the
-contact.
+This key describes the technical people or teams currently responsible
+for maintaining the software. Contacts can be individual people or
+teams, rather than an entire company or organisation. It is RECOMMENDED
+to use an e-mail address attended by the maintainers of the project,
+whether an individual or a group address. Do not use broad contacts that
+are not specific to the project, such as general organisational inboxes.
+If somebody is acting as a representative of an institution, it must be
+listed within the ``affiliation`` of the contact.
 
 In case of a commercial agreement (or a chain of such agreements),
 specify the final entities actually contracted to deliver the

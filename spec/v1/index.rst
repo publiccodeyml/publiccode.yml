@@ -654,11 +654,16 @@ MUST be present if :ref:`maintenance/type <maintenance-type>` is
          affiliation: Example Software Ltd
          phone: "+441234567890"
 
-The people responsible for technical maintenance. Each contact MUST
-be a person. Use ``affiliation`` for the institution they represent.
+The people or teams responsible for technical maintenance. Use
+``affiliation`` for the institution they represent.
 
-For contracted or subcontracted maintenance, list the people who do
-the work. Include the software owner only if they also maintain it.
+It is RECOMMENDED to use an e-mail address attended by the maintainers
+of the project, whether a group address or an individual one. Do not use
+broad contacts that are not specific to the project, such as general
+organisational inboxes.
+
+For contracted or subcontracted maintenance, list the people or teams
+who do the work. Include the software owner only if they also maintain it.
 
 .. index:: ! localisation
 

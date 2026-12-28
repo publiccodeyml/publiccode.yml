@@ -3,17 +3,20 @@
 Contact
 *******
 
-A person responsible for the technical maintenance of the
+A person or team responsible for the technical maintenance of the
 software.
 
 Properties:
 
--  ``name`` *(required)*, :ref:`string <string-type>`: The full name
-   of the technical contact. It MUST be a real person, not generic
-   contact information, a company department or an association.
--  ``email``, :ref:`e-mail address <email-type>`: The e-mail address
-   of the technical contact. It MUST reach the contact directly, not a
-   mailing list or a generic contact point like ``info@example.com``.
+-  ``name`` *(required)*, :ref:`string <string-type>`: The name of the
+   technical contact: a person, a team or a department. Do NOT use broad
+   contacts that are not specific to the project, such as a general
+   organisational contact point.
+-  ``email``, :ref:`e-mail address <email-type>`: The e-mail address of
+   the technical contact. It is RECOMMENDED to use an e-mail address
+   attended by the maintainers of the project, whether an individual or
+   a group address. Do NOT use broad contacts that are not specific to
+   the project, such as ``info@example.com``.
 -  ``phone``, :ref:`string <string-type>`: The phone number, in
    `E.164 <https://www.itu.int/rec/T-REC-E.164/en>`_ format. It MUST
    include the international dialing prefix (e.g.
