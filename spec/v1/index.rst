@@ -42,10 +42,29 @@ section, required keys MUST be present if you include that section.
 Other keys are optional unless their descriptions state a condition.
 
 A key MUST NOT have a null value. Omit an optional key if you have
-no value for it. A file MUST NOT contain keys this specification
-does not define.
+no value for it. A file MUST NOT contain unknown keys except for
+the experimental keys described below.
 
-Every value follows the rules of its :doc:`type <types>`.
+Every standard value follows the rules of its :doc:`type <types>`.
+
+Experimental keys
+~~~~~~~~~~~~~~~~~
+
+Authors MAY add experimental keys at the top level of the file.
+The name MUST start with lowercase ``x-`` followed by one or more
+groups of ASCII letters or digits separated by hyphens. For example,
+a catalog can try out topic filters with this key:
+
+.. code-block:: yaml
+
+   x-topics:
+     - education
+     - transport
+
+An experimental key MAY have any non-null YAML value. This
+specification does not define the structure of that value. Tools
+MUST ignore experimental keys they do not understand. The file
+MUST remain valid if all experimental keys are removed.
 
 Specification
 -------------

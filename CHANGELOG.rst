@@ -6,6 +6,11 @@ All notable changes to this project will be documented in this file.
 Unreleased
 ----------
 
+Added
+~~~~~
+
+* Allow top-level experimental keys such as ``x-topics``.
+
 Removed
 ~~~~~~~
 

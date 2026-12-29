@@ -43,6 +43,33 @@ class ExampleTests(unittest.TestCase):
     def test_complete_example(self):
         self.assertEqual(self.check(self.data), (0, ""))
 
+    def test_experimental_keys(self):
+        self.data["x-topics"] = ["education", "transport"]
+        self.data["x-catalog-2"] = {"tags": [{"label": "maps"}]}
+        self.assertEqual(self.check(self.data), (0, ""))
+
+    def test_experimental_keys_do_not_replace_documented_keys(self):
+        self.data["x-name"] = self.data.pop("name")
+        result, errors = self.check(self.data)
+        self.assertEqual(result, 1)
+        self.assertIn("name is documented but missing", errors)
+
+    def test_invalid_experimental_keys(self):
+        invalid = ("x-", "X-topics", "x-two words", "x--topics", "x-topics-", "topics")
+        for key in invalid:
+            self.data[key] = ["transport"]
+        self.data["legal"]["x-topics"] = ["transport"]
+        result, errors = self.check(self.data)
+        self.assertEqual(result, 1)
+        for key in (*invalid, "legal/x-topics"):
+            self.assertIn(f": {key} is not documented", errors)
+
+    def test_experimental_key_requires_a_value(self):
+        self.data["x-topics"] = None
+        result, errors = self.check(self.data)
+        self.assertEqual(result, 1)
+        self.assertIn("x-topics must not be null", errors)
+
     def test_missing_and_unknown_list_properties(self):
         cases = (
             (("maintenance", "contacts"), "phone"),

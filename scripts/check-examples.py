@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check the example files against the keys documented in the spec.
 
-Both examples may use only documented keys. The full example must
-use every key. Top level keys must follow the order of the reference
-page. Also check description lengths and line breaks.
+Both examples may use documented keys and experimental top level keys.
+The full example must use every documented key. Top level keys must
+follow the order of the reference page. Also check description lengths
+and line breaks.
 """
 
 import re
@@ -19,6 +20,7 @@ MINIMAL = Path("spec/v1/example/publiccode.minimal.yml")
 FULL = Path("spec/v1/example/publiccode.yml")
 
 HEADING = re.compile(r"^``([A-Za-z/\[\]]+)``")
+EXPERIMENTAL = re.compile(r"x-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
 
 
 def properties(text):
@@ -120,6 +122,12 @@ def main():
     errors = []
     for path in (MINIMAL, FULL):
         data = yaml.safe_load(path.read_text())
+        # Experimental values have no documented properties to check.
+        for key in list(data):
+            if isinstance(key, str) and EXPERIMENTAL.fullmatch(key):
+                value = data.pop(key)
+                if value is None:
+                    errors.append(f"{path}: {key} must not be null")
         used = used_keys(data)
         for key in sorted(used - spec):
             errors.append(f"{path}: {key} is not documented in {SPEC}")
